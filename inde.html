@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay Patel | Portfolio Wave BG with Footer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body {
+    margin: 0;
+    font-family: sans-serif;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #1f2937;
+  }
+
+  /* Overlay to keep text readable */
+  .overlay {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding-bottom: 50px;
+  }
+
+  /* Wave animation using pseudo-element */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, #3b82f6, #6d28d9, #0ea5e9, #f43f5e);
+    background-size: 200% 200%;
+    z-index: 0;
+    animation: waveBG 20s linear infinite;
+    clip-path: polygon(
+      0 60%, 10% 65%, 20% 55%, 30% 60%, 40% 50%, 50% 55%, 
+      60% 50%, 70% 60%, 80% 55%, 90% 60%, 100% 50%, 100% 100%, 0 100%
+    );
+  }
+
+  @keyframes waveBG {
+    0% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(-10%) translateY(5%); }
+    100% { transform: translateX(0) translateY(0); }
+  }
+
+  .metric-card {
+    background: linear-gradient(135deg, #1f2937, #374151);
+    border: 2px solid #3b82f6;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+  }
+  .metric-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 30px rgba(59, 130, 246, 0.5);
+  }
+  .metric-number { font-size: 3rem; font-weight: 700; color: #3b82f6; }
+  .metric-label { color: #d1d5db; font-size: 1rem; margin-top: 0.25rem; }
+  .metric-desc { color: #9ca3af; font-size: 0.85rem; margin-top: 0.25rem; }
+
+  /* Footer styling */
+  footer {
+    background-color: rgba(31, 41, 55, 0.9);
+    padding: 20px 10px;
+    text-align: center;
+    color: #9ca3af;
+    border-top: 2px solid #3b82f6;
+    margin-top: 50px;
+  }
+  footer a {
+    color: #3b82f6;
+    margin: 0 8px;
+    transition: color 0.3s;
+    text-decoration: none;
+  }
+  footer a:hover { color: #0ea5e9; }
+</style>
+</head>
+<body>
+
+<div class="overlay">
+  <!-- Hero Section -->
+  <section class="min-h-screen flex flex-col justify-center items-center text-center px-4">
+    <h1 class="text-5xl font-bold mb-4">Jay Patel 👋</h1>
+    <p class="text-xl text-gray-300 mb-4">Senior Software Engineer | AI + MCP | FastAPI | Distributed Systems</p>
+    <p class="text-gray-400 mb-6">📞 512-596-1870 | ✉️ p.jayce111@gmail.com</p>
+  </section>
+
+  <!-- Metrics Section -->
+  <section class="p-10 max-w-5xl mx-auto">
+    <h2 class="text-3xl font-semibold mb-6">Professional Summary</h2>
+    <div class="grid md:grid-cols-3 gap-6 text-center mb-8">
+      <div class="metric-card p-6 rounded-2xl">
+        <p class="metric-number">9+</p>
+        <p class="metric-label">Years Experience</p>
+      </div>
+      <div class="metric-card p-6 rounded-2xl">
+        <p class="metric-number">~75%</p>
+        <p class="metric-label">Integration Complexity Reduced</p>
+        <p class="metric-desc">Consolidated 28 LLM tools into 7 MCP tools</p>
+      </div>
+      <div class="metric-card p-6 rounded-2xl">
+        <p class="metric-number">30–45%</p>
+        <p class="metric-label">API Performance Boost</p>
+        <p class="metric-desc">Through PostgreSQL optimization and async processing in FastAPI</p>
+      </div>
+      <div class="metric-card p-6 rounded-2xl">
+        <p class="metric-number">40–50%</p>
+        <p class="metric-label">Production Incident Reduction</p>
+        <p class="metric-desc">Using structured logging and monitoring (Splunk, Grafana)</p>
+      </div>
+      <div class="metric-card p-6 rounded-2xl">
+        <p class="metric-number">80–90%</p>
+        <p class="metric-label">Deployment Efficiency Increased</p>
+        <p class="metric-desc">CI/CD pipelines with Jenkins, GitHub Actions, Kubernetes</p>
+      </div>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="mb-8">
+      <h3 class="text-2xl font-semibold mb-2">Technical Skills</h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="bg-blue-600 px-3 py-1 rounded-full">Python 3.12</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">Java</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">FastAPI</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">Django</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">PostgreSQL</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">MySQL</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">MongoDB</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">AWS</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">Docker</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">Kubernetes</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">Jenkins</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">GitHub Actions</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">Splunk</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">Grafana</span>
+        <span class="bg-blue-600 px-3 py-1 rounded-full">FastMCP / MCP</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>📞 512-596-1870 | ✉️ p.jayce111@gmail.com</p>
+    <p class="mt-2">
+      <a href="https://www.linkedin.com/in/jay-patel/" target="_blank">LinkedIn</a>
+    </p>
+    <p class="mt-2">© 2026 Jay Patel. All rights reserved.</p>
+  </footer>
+
+</div>
+</body>
+</html>
